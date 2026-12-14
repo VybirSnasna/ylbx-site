@@ -25,8 +25,8 @@
     grid.innerHTML = "";
     GROUPS.forEach(function (g) {
       g.ids.forEach(function (id) {
-        var front = id === "archive" ? "assets/cards/archive_front.png" : "assets/cards/" + id + "_front.png";
-        var back = id === "archive" ? "assets/cards/archive_back.png" : "assets/cards/" + id + "_back.png";
+        var front = id === "archive" ? "cards/archive_front.png" : "cards/" + id + "_front.png";
+        var back = id === "archive" ? "cards/archive_back.png" : "cards/" + id + "_back.png";
         var item = document.createElement("div");
         item.className = "gal-item";
         item.dataset.group = g.key;
