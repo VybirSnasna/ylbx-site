@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f2a44">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<title>二维码 · 《压力变形记》</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/host-feedback.css">
+<style>
+.qr-main{max-width:760px;margin:0 auto;padding:56px 26px 90px}
+.qr-main h1{font-size:clamp(30px,4.4vw,42px);letter-spacing:.1em;margin:14px 0 10px}
+.qr-lead{color:var(--ink-soft);font-size:15.5px;line-height:2;margin:0 0 26px}
+.qr-box{border:1px solid var(--line-strong);background:#fbf8f1;padding:30px;display:grid;grid-template-columns:1fr auto;gap:34px;align-items:start}
+.qr-field{margin-bottom:18px}
+.qr-field label{display:block;font-size:13px;letter-spacing:.14em;color:var(--olive);margin-bottom:8px}
+.qr-field input{width:100%;font-family:var(--serif);font-size:15px;padding:11px 14px;border:1px solid var(--line);background:#fff;border-radius:2px}
+.qr-field input:focus{outline:none;border-color:var(--ink)}
+.qr-row{display:flex;gap:14px;flex-wrap:wrap}
+.qr-row .qr-field{flex:1;min-width:150px}
+.qr-canvas-wrap{text-align:center}
+.qr-canvas-wrap canvas{border:1px solid var(--line);background:#fff;width:260px;height:260px}
+.qr-canvas-wrap p{font-size:12px;color:var(--ink-faint);margin:10px 0 0}
+.qr-tip{font-size:13px;color:var(--ink-faint);line-height:1.9;margin-top:24px}
+@media (max-width:760px){ .qr-box{grid-template-columns:1fr} .qr-canvas-wrap canvas{width:220px;height:220px} }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">压力变形记 <small>黄昏收藏家</small></a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="experience.html">在线体验</a></li>
+      <li><a href="gallery.html">卡牌图鉴</a></li>
+      <li><a href="host.html">主持模式</a></li>
+      <li><a href="feedback.html">反馈表</a></li>
+      <li><a href="about.html">关于作品</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="qr-main">
+  <a href="host.html" class="back-link">← 回到主持模式</a>
+  <h1>二维码</h1>
+  <p class="qr-lead">把本站链接生成二维码，扫码即可打开。适合放进 PPT、印在卡盒贴纸或说明书上；生成和下载都在本机完成，不需要联网。</p>
+
+  <div class="qr-box">
+    <div>
+      <div class="qr-field">
+        <label>网址</label>
+        <input id="qrUrl" type="text" placeholder="https://…">
+      </div>
+      <div class="qr-row">
+        <div class="qr-field">
+          <label>导出尺寸</label>
+          <select id="qrSize" class="write-field" style="padding:9px 12px">
+            <option value="256">256 × 256</option>
+            <option value="512" selected>512 × 512</option>
+            <option value="1024">1024 × 1024</option>
+          </select>
+        </div>
+        <div class="qr-field">
+          <label>纠错级别</label>
+          <select id="qrLevel" class="write-field" style="padding:9px 12px">
+            <option value="M" selected>M（推荐）</option>
+            <option value="H">H（更耐污损）</option>
+          </select>
+        </div>
+      </div>
+      <div class="qr-row">
+        <button class="btn" id="btnMake">生成二维码</button>
+        <button class="btn ghost" id="btnCopy">复制链接</button>
+        <button class="btn ghost" id="btnDownload" disabled>下载 PNG</button>
+      </div>
+      <p class="qr-tip">提示：二维码四周保留至少 4 个模块的白边（已内置 4 模块静区），不要裁掉。打在深色底上时，请加白色底框；印刷建议 300dpi、单色黑。</p>
+    </div>
+    <div class="qr-canvas-wrap">
+      <canvas id="qrCanvas" width="260" height="260"></canvas>
+      <p id="qrCaption">等待生成</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <p class="foot-line">《压力变形记》 · 黄昏收藏家 · 心理健康教育游戏</p>
+    <p class="foot-note">本游戏与网站用于心理健康教育，不替代心理咨询或诊断。若你正经历持续的困扰，请联系学校心理中心或专业支持。全国统一心理援助热线：12356。</p>
+  </div>
+</footer>
+
+<script src="js/qrcode.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

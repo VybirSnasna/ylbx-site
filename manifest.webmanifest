@@ -1,0 +1,16 @@
+{
+  "name": "压力变形记 · 黄昏收藏家",
+  "short_name": "压力变形记",
+  "description": "压力与情绪主题团体卡牌会诊游戏：在线体验、卡牌图鉴、主持模式与试玩反馈。",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f2e8",
+  "theme_color": "#1f2a44",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

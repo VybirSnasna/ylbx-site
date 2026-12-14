@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f2a44">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<title>试玩反馈表 · 《压力变形记》</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/host-feedback.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">压力变形记 <small>黄昏收藏家</small></a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="experience.html">在线体验</a></li>
+      <li><a href="gallery.html">卡牌图鉴</a></li>
+      <li><a href="host.html">主持模式</a></li>
+      <li><a href="feedback.html">反馈表</a></li>
+      <li><a href="about.html">关于作品</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="fb-main">
+  <a href="host.html" class="back-link">← 回到主持模式</a>
+  <h1>试玩反馈表</h1>
+  <p class="fb-lead">谢谢你参加试玩。这份表匿名填写，大约一分钟，帮我们把游戏改得更好。填完点"提交"，如果是在同一个浏览器里多人填，全部提交完成后可以让带队同学导出。</p>
+
+  <form id="fbForm">
+    <div class="fb-q">
+      <label class="qt">1. 总体上，这个游戏你打几分？</label>
+      <span class="qs">1 分 = 不太行，5 分 = 很好</span>
+      <div class="score-row" data-q="total">
+        <button type="button" class="score-btn" data-v="1">1</button>
+        <button type="button" class="score-btn" data-v="2">2</button>
+        <button type="button" class="score-btn" data-v="3">3</button>
+        <button type="button" class="score-btn" data-v="4">4</button>
+        <button type="button" class="score-btn" data-v="5">5</button>
+      </div>
+    </div>
+
+    <div class="fb-q">
+      <label class="qt">2. 规则好懂吗？</label>
+      <span class="qs">1 分 = 完全没听懂，5 分 = 一听就明白</span>
+      <div class="score-row" data-q="clarity">
+        <button type="button" class="score-btn" data-v="1">1</button>
+        <button type="button" class="score-btn" data-v="2">2</button>
+        <button type="button" class="score-btn" data-v="3">3</button>
+        <button type="button" class="score-btn" data-v="4">4</button>
+        <button type="button" class="score-btn" data-v="5">5</button>
+      </div>
+    </div>
+
+    <div class="fb-q">
+      <label class="qt">3. 哪一轮最"绕"？</label>
+      <span class="qs">如果有的话</span>
+      <select id="q3">
+        <option value="">选一个</option>
+        <option>热身（情绪天气 / 压力温度计）</option>
+        <option>第一轮 · 建档</option>
+        <option>第二轮 · 会诊</option>
+        <option>第三轮 · 随机事件</option>
+        <option>第四轮 · 处方回收</option>
+        <option>总结分享</option>
+        <option>都不绕</option>
+      </select>
+    </div>
+
+    <div class="fb-q">
+      <label class="qt">4. 哪一轮最有意思？</label>
+      <select id="q4">
+        <option value="">选一个</option>
+        <option>热身（情绪天气 / 压力温度计）</option>
+        <option>第一轮 · 建档</option>
+        <option>第二轮 · 会诊</option>
+        <option>第三轮 · 随机事件</option>
+        <option>第四轮 · 处方回收</option>
+        <option>总结分享</option>
+      </select>
+    </div>
+
+    <div class="fb-q">
+      <label class="qt">5. 有没有让你不舒服的环节或话？</label>
+      <span class="qs">有的话请简单说说，没有选"没有"</span>
+      <select id="q5">
+        <option value="没有">没有</option>
+        <option value="有，想补充">有，想补充</option>
+      </select>
+      <textarea id="q5text" class="write-field" rows="2" placeholder="（可选）具体是哪个环节、哪句话？" style="margin-top:12px"></textarea>
+    </div>
+
+    <div class="fb-q">
+      <label class="qt">6. 时间安排怎么样？</label>
+      <select id="q6">
+        <option value="">选一个</option>
+        <option>太紧了</option>
+        <option>刚刚好</option>
+        <option>有点拖</option>
+      </select>
+    </div>
+
+    <div class="fb-q">
+      <label class="qt">7. 如果只能改一个地方，你会改哪里？</label>
+      <span class="qs">越具体越好</span>
+      <textarea id="q7" class="write-field" rows="3" placeholder="比如：会诊的 8 分钟太短，或者透镜卡太多了。"></textarea>
+    </div>
+
+    <div class="fb-actions">
+      <button type="submit" class="btn" id="btnSubmit">提交反馈</button>
+      <button type="button" class="btn ghost" id="btnPrint">打印空白表</button>
+      <button type="button" class="btn ghost" id="btnExport">导出已收集数据</button>
+      <span class="fb-note" id="fbCount" style="margin:0;align-self:center">已收集 0 份</span>
+    </div>
+    <p class="fb-note">这份表本身不会联网上传：如果你在自己浏览器里填，数据只存在这台电脑上。发给大家填的时候，用同一台设备"一人一提交"，或者直接用问卷星收集。</p>
+  </form>
+
+  <div class="fb-done hidden" id="fbDone">
+    <h3>收到，谢谢你。</h3>
+    <p id="doneMsg">你的反馈已经记在这台设备的浏览器里。</p>
+    <div class="line">
+      <button class="link" id="btnAgain">再填一份（下一位同学）</button>
+      <button class="link" id="btnExport2">导出全部数据</button>
+      <span id="doneCount" class="fb-note" style="margin:0"></span>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <p class="foot-line">《压力变形记》 · 黄昏收藏家 · 心理健康教育游戏</p>
+    <p class="foot-note">本游戏与网站用于心理健康教育，不替代心理咨询或诊断。若你正经历持续的困扰，请联系学校心理中心或专业支持。全国统一心理援助热线：12356。</p>
+  </div>
+</footer>
+
+<script src="js/feedback.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

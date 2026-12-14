@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f2a44">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<title>卡牌图鉴 · 《压力变形记》</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">压力变形记 <small>黄昏收藏家</small></a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="experience.html">在线体验</a></li>
+      <li><a href="gallery.html">卡牌图鉴</a></li>
+      <li><a href="host.html">主持模式</a></li>
+      <li><a href="feedback.html">反馈表</a></li>
+      <li><a href="about.html">关于作品</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="gal-main">
+  <div class="gal-head">
+    <a href="index.html" class="back-link">← 返回首页</a>
+    <h1>卡牌图鉴</h1>
+    <p>全部 39 张通用卡与双面压力档案卡。点击任意卡牌可以翻面，看背面的提问、用法和提示。</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-group="all">全部</button>
+    <button class="filter" data-group="lens">认知透镜</button>
+    <button class="filter" data-group="phrase">改写句式</button>
+    <button class="filter" data-group="resource">资源处方</button>
+    <button class="filter" data-group="event">压力事件</button>
+    <button class="filter" data-group="random">随机事件</button>
+    <button class="filter" data-group="archive">压力档案</button>
+  </div>
+
+  <div class="gal-grid" id="galGrid"></div>
+
+  <p class="gal-note">印刷版包含 9 张认知透镜、6 张改写句式、12 张资源处方、8 张压力事件、4 张随机事件，以及双面压力档案卡；小组已定制三套实体卡牌。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <p class="foot-line">《压力变形记》 · 黄昏收藏家 · 心理健康教育游戏</p>
+    <p class="foot-note">本游戏与网站用于心理健康教育，不替代心理咨询或诊断。若你正经历持续的困扰，请联系学校心理中心或专业支持。全国统一心理援助热线：12356。</p>
+  </div>
+</footer>
+
+<script src="js/cards-data.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

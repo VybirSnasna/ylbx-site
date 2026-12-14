@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f2a44">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<title>主持模式 · 《压力变形记》</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/host-feedback.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">压力变形记 <small>黄昏收藏家</small></a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="experience.html">在线体验</a></li>
+      <li><a href="gallery.html">卡牌图鉴</a></li>
+      <li><a href="host.html">主持模式</a></li>
+      <li><a href="feedback.html">反馈表</a></li>
+      <li><a href="about.html">关于作品</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="host-main">
+  <div class="host-bar">
+    <div>总流程 <b>60 分钟</b> · 已用 <b id="elapsed">00:00</b></div>
+    <div class="host-keys"><span>空格 / → 下一轮</span> · <span>← / 退格 上一轮</span> · <span>S 开始/暂停</span> · <span>R 重置</span> · <span>F 全屏</span></div>
+  </div>
+
+  <div class="host-stage">
+    <div class="host-phase-no" id="phaseNo">01 / 08</div>
+    <h1 id="phaseTitle">开场准备</h1>
+    <p class="host-phase-sub" id="phaseSub">签到、布置场地、给观察员发提示卡</p>
+
+    <div class="host-timer" id="timer">05:00</div>
+    <div class="host-timer-bar"><div id="timerFill"></div></div>
+    <p class="host-overtip" id="overtip"></p>
+
+    <div class="host-split">
+      <div class="host-script">
+        <span class="host-label">台词提示</span>
+        <div id="scriptBox"></div>
+      </div>
+      <div class="host-side">
+        <span class="host-label">操作要点</span>
+        <ul id="actionBox"></ul>
+        <span class="host-label" style="margin-top:30px">打印包</span>
+        <div class="print-links">
+          <a href="assets/print/cards_front.pdf" download>卡牌正面 PDF（39 页）</a>
+          <a href="assets/print/cards_back.pdf" download>卡牌背面 PDF（39 页）</a>
+          <a href="assets/print/archive_card.pdf" download>压力档案卡 PDF</a>
+          <a href="assets/print/manual.pdf" download>游戏说明书 PDF</a>
+          <a href="assets/print/卡牌打印包-63x88.pdf" download>单卡 A4 打印包（14 页，双面长边翻转）</a>
+        </div>
+        <p class="print-note">单卡打印包：A4 300g 纸，打印时选「实际大小 100%」、双面「长边翻转」，按四角裁切标记裁成 63×88mm。</p>
+      </div>
+    </div>
+
+    <div class="host-controls">
+      <button class="btn ghost" id="btnPrev">← 上一轮</button>
+      <button class="btn" id="btnStart">开始计时</button>
+      <button class="btn ghost" id="btnNext">下一轮 →</button>
+      <a class="btn ghost" href="feedback.html">玩家反馈表</a>
+      <a class="btn ghost" href="qr.html">二维码</a>
+      <button class="btn ghost" id="btnFullscreen">投影全屏</button>
+    </div>
+    <div class="host-dots" id="dots"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <p class="foot-line">《压力变形记》 · 黄昏收藏家 · 心理健康教育游戏</p>
+    <p class="foot-note">主持模式为现场带领者设计：笔记本连投影，按空格推进轮次。本游戏用于心理健康教育，不替代心理咨询或诊断。</p>
+  </div>
+</footer>
+
+<script src="js/host.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

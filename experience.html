@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f2a44">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<title>在线体验 · 《压力变形记》</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">压力变形记 <small>黄昏收藏家</small></a>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="experience.html">在线体验</a></li>
+      <li><a href="gallery.html">卡牌图鉴</a></li>
+      <li><a href="host.html">主持模式</a></li>
+      <li><a href="feedback.html">反馈表</a></li>
+      <li><a href="about.html">关于作品</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="exp-main">
+  <div class="exp-head">
+    <a href="index.html" class="back-link">← 返回首页</a>
+    <h1>在线体验</h1>
+    <p class="exp-lead">单人版四轮会诊，约 10–15 分钟。全程匿名，内容只保存在你的浏览器里，不会上传。</p>
+    <div class="exp-steps" id="expSteps">
+      <span data-step="0">开场</span>
+      <span data-step="1">建档</span>
+      <span data-step="2">会诊</span>
+      <span data-step="3">随机事件</span>
+      <span data-step="4">处方</span>
+      <span data-step="5">结果</span>
+    </div>
+  </div>
+
+  <div id="draftBanner" class="draft-banner hidden">
+    发现上次未完成的草稿。
+    <button class="link" id="btnResumeDraft">继续</button>
+    <button class="link" id="btnDiscardDraft">重新开始</button>
+  </div>
+
+  <!-- 第 0 步:开场约定 -->
+  <section class="step" id="step0" data-step="0">
+    <h2>开场：四条约定</h2>
+    <ol class="rules">
+      <li><b>匿名自愿。</b>写不写、写什么、分享不分享，都由你决定，随时可以退出。</li>
+      <li><b>互相尊重。</b>这里不比较压力大小，也不评价卡面内容。</li>
+      <li><b>保护隐私。</b>你在本页写下的内容只保存在你自己的浏览器里，不会上传。</li>
+      <li><b>不做诊断。</b>透镜卡和资源卡只是游戏道具，不代表谁需要被"治疗"。</li>
+    </ol>
+    <p class="step-hint">准备好了，我们就从一张空白的压力档案卡开始。</p>
+    <div class="step-nav">
+      <button class="btn" id="btnStart">明白了，开始建档</button>
+    </div>
+  </section>
+
+  <!-- 第 1 步:建档 -->
+  <section class="step" id="step1" data-step="1">
+    <h2>第一轮 · 建档</h2>
+    <p class="step-hint">写下最近一件让你有压力的事，一两句话就好，不署名。写不出来，也可以从八张事件卡里抽一张，替你的位置上场。</p>
+    <div class="mode-switch" id="eventModes">
+      <button class="chip active" data-mode="own">自己写</button>
+      <button class="chip" data-mode="card">抽一张事件卡</button>
+      <button class="chip" data-mode="blank">用空白卡（先空着）</button>
+    </div>
+    <div class="event-area">
+      <textarea id="eventText" class="write-field" rows="4" placeholder="比如：下周第一次上台 pre，紧张到睡不着。"></textarea>
+      <div id="eventCard" class="drawn-card hidden"></div>
+    </div>
+    <div class="step-nav">
+      <button class="btn ghost" id="btn1Back">上一步</button>
+      <button class="btn" id="btn1Next">下一步：会诊</button>
+    </div>
+  </section>
+
+  <!-- 第 2 步:会诊 -->
+  <section class="step" id="step2" data-step="2">
+    <h2>第二轮 · 会诊</h2>
+    <p class="step-hint">先挑 1–2 张认知透镜卡，看看这件事可能戴着哪副"眼镜"，点卡片右下角"看问题"可以翻面看破解问题；再挑一张改写句式卡，把这件事重新说一遍。</p>
+    <h3 class="sub">01 选透镜（最多两张）</h3>
+    <div class="mini-grid" id="lensGrid"></div>
+    <h3 class="sub">02 选句式并改写</h3>
+    <div class="phrase-row" id="phraseGrid"></div>
+    <div id="rewriteArea" class="rewrite-area hidden"></div>
+    <div class="step-nav">
+      <button class="btn ghost" id="btn2Back">上一步</button>
+      <button class="btn" id="btn2Next">下一步：随机事件</button>
+    </div>
+  </section>
+
+  <!-- 第 3 步:随机事件 -->
+  <section class="step" id="step3" data-step="3">
+    <h2>第三轮 · 随机事件</h2>
+    <p class="step-hint">抽一张随机事件卡，给这一轮加点变数。单人版把桌面上的"传阅""换手"换成了几个小练习，选填一句就好。</p>
+    <div class="draw-row">
+      <button class="btn" id="btnDrawRandom">抽一张随机事件卡</button>
+    </div>
+    <div id="randomCard" class="drawn-card hidden"></div>
+    <textarea id="randomExtra" class="write-field" rows="2" placeholder="（可选）按卡片提示补一句。"></textarea>
+    <div class="step-nav">
+      <button class="btn ghost" id="btn3Back">上一步</button>
+      <button class="btn" id="btn3Next">下一步：处方</button>
+    </div>
+  </section>
+
+  <!-- 第 4 步:处方与回收 -->
+  <section class="step" id="step4" data-step="4">
+    <h2>第四轮 · 处方与回收</h2>
+    <p class="step-hint">从十二张资源卡里挑两张，贴在档案卡的"资源处方"区。再给这张卡的主人留一句话——这次的主人是你自己。</p>
+    <h3 class="sub">01 挑两张资源处方</h3>
+    <div class="mini-grid res-grid" id="resGrid"></div>
+    <h3 class="sub">02 给这张卡的主人</h3>
+    <div class="msg-presets" id="msgPresets"></div>
+    <textarea id="msgCustom" class="write-field" rows="2" placeholder="（可选）写一句你自己的话。"></textarea>
+    <div class="step-nav">
+      <button class="btn ghost" id="btn4Back">上一步</button>
+      <button class="btn" id="btn4Next">生成我的档案卡</button>
+    </div>
+  </section>
+
+  <!-- 第 5 步:结果 -->
+  <section class="step" id="step5" data-step="5">
+    <h2>这张卡是你的了</h2>
+    <p class="step-hint">把这张档案卡带走。它是这次会诊的结果——一件压力事件，配上新的看法、两条能做的处方，和一句留言。</p>
+    <div class="result-wrap">
+      <img id="resultImg" alt="我的压力档案卡">
+    </div>
+    <div class="result-actions">
+      <button class="btn" id="btnDownload">下载档案卡</button>
+      <button class="btn ghost" id="btnRestart">重新开始</button>
+      <a class="btn ghost" href="gallery.html">翻翻卡牌</a>
+    </div>
+    <p class="result-note">这张图片只在本机生成，不会上传到任何服务器。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <p class="foot-line">《压力变形记》 · 黄昏收藏家 · 心理健康教育游戏</p>
+    <p class="foot-note">本游戏与网站用于心理健康教育，不替代心理咨询或诊断。若你正经历持续的困扰，请联系学校心理中心或专业支持。全国统一心理援助热线：12356。</p>
+  </div>
+</footer>
+
+<script src="js/cards-data.js"></script>
+<script src="js/archive-canvas.js"></script>
+<script src="js/experience.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
